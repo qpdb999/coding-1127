@@ -1,0 +1,121 @@
+
+<!--
+    JavaScript로 HTML 입력값 가져오기
+
+    오늘 배운 내용
+
+이번에는 JavaScript를 사용해서 HTML 입력창에 작성된 값을 가져오는 방법을 배웠다.
+
+HTML은 입력 화면을 만들고, JavaScript는 입력된 값을 가져와서
+확인하거나 화면에 출력하는 역할을 한다.
+
+특히 getElementById()와 value를 사용하면
+사용자가 입력한 내용을 쉽게 가져올 수 있다는 것을 알게 되었다.
+
+    정의
+
+1) getElementById()
+
+HTML에서 id가 일치하는 요소를 가져오는 메서드이다.
+
+2) value
+
+input이나 textarea 등에 입력된 값을 가져오거나 변경할 때 사용하는 속성이다.
+
+3) addEventListener()
+
+버튼 클릭이나 입력과 같은 이벤트가 발생했을 때
+원하는 기능을 실행하도록 등록하는 메서드이다.
+
+4) textContent
+
+HTML 요소 안에 텍스트를 넣거나 기존 텍스트를 가져올 때 사용하는 속성이다.
+
+    사용 방법
+
+1) HTML에서 input에 id를 지정한다.
+2) JavaScript에서 getElementById()로 해당 요소를 가져온다.
+3) value를 사용해 입력된 값을 가져온다.
+4) 버튼에 addEventListener()를 연결해 클릭했을 때 실행할 기능을 작성한다.
+5) textContent를 사용해 결과를 화면에 출력한다.
+
+    코드 분석
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>입력값 가져오기</title>
+</head>
+<body>
+
+    <h2>정보 입력하기</h2>
+
+    <label for="userName">이름</label>
+    <input type="text" id="userName">
+
+    <br><br>
+
+    <label for="userEmail">이메일</label>
+    <input type="email" id="userEmail">
+
+    <br><br>
+
+    <button id="submitBtn">확인하기</button>
+
+    <p id="result"></p>
+
+    <script>
+        const nameInput = document.getElementById("userName");
+        const emailInput = document.getElementById("userEmail");
+        const submitBtn = document.getElementById("submitBtn");
+        const result = document.getElementById("result");
+
+        submitBtn.addEventListener("click", function() {
+            const name = nameInput.value;
+            const email = emailInput.value;
+
+            result.textContent = "이름: " + name + ", 이메일: " + email;
+        });
+    </script>
+
+</body>
+</html>
+
+코드 실행 과정
+
+1) getElementById()로 이름과 이메일 입력창을 가져온다.
+2) 버튼을 클릭하면 addEventListener()에 등록한 함수가 실행된다.
+3) value를 사용해 입력창에 작성된 값을 가져온다.
+4) textContent를 사용해 입력한 내용을 화면에 출력한다.
+
+    복습하면서 알게 된 점
+
+이번에는 HTML에서 만든 입력창을 JavaScript와 연결하는 방법을 배웠다.
+
+HTML만으로는 입력 화면의 구조를 만들 수 있지만,
+JavaScript를 사용하면 입력한 값을 가져와 다양한 기능을 실행할 수 있다는 것을 알게 되었다.
+
+특히 getElementById()와 value의 역할을 구분해서 이해하는 것이 중요하다고 생각했다.
+
+📌 AI 활용 복습 문제
+
+Q1. getElementById()는 어떤 역할을 하는가?
+
+A1. HTML에서 지정한 id와 일치하는 요소를 가져오는 메서드이다.
+
+Q2. value는 어떤 역할을 하는가?
+
+A2. 입력창에 작성된 값을 가져오거나 새로운 값으로 변경할 때 사용한다.
+
+Q3. addEventListener()는 어떤 역할을 하는가?
+
+A3. 클릭이나 입력 등의 이벤트가 발생했을 때 실행할 기능을 등록한다.
+
+Q4. textContent는 어떤 역할을 하는가?
+
+A4. HTML 요소 안에 텍스트를 출력하거나 가져올 때 사용한다.
+
+Q5. HTML과 JavaScript의 역할은 어떻게 다른가?
+
+A5. HTML은 화면의 구조를 만들고 JavaScript는 화면에 동작과 기능을 추가한다.
